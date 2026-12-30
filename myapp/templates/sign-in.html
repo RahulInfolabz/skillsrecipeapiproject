@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-gb" dir="ltr">
+
+
+<!-- Mirrored from html-theme-kocina.vercel.app/sign-in.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Jun 2024 11:49:21 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kocima | Cooking Recipe HTML Template</title>
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" >
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Leckerli+One&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/main.css" />
+  <script src="../static/js/uikit.js"></script>
+
+  <style>
+
+/* Django Messages Notification */
+#messageBox {
+    position: fixed;
+    z-index: 9999;
+    width: 60%;
+    max-width: 650px;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #1e293b;
+    color: #ffffff;
+
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    animation: messageSlideIn 0.4s ease-out;
+}
+
+/* Smooth entrance animation */
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -15px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Success Message */
+#messageBox.success {
+    background: #ecfdf5;
+    color: #065f46 !important;
+    border-left: 5px solid #10b981;
+}
+
+/* Error Message */
+#messageBox.error {
+    background: #fef2f2;
+    color: #991b1b !important;
+    border-left: 5px solid #ef4444;
+}
+
+/* Warning Message */
+#messageBox.warning {
+    background: #fffbeb;
+    color: #92400e !important;
+    border-left: 5px solid #f59e0b;
+}
+
+/* Info Message */
+#messageBox.info {
+    background: #eff6ff;
+    color: #1e40af !important;
+    border-left: 5px solid #3b82f6;
+}
+
+/* Responsive Design */
+@media only screen and (max-width: 768px) {
+    #messageBox {
+        width: 85%;
+        max-width: none;
+        top: 80px;
+        padding: 15px 18px;
+        font-size: 14px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    #messageBox {
+        width: 92%;
+        top: 70px;
+        padding: 13px 15px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+}
+
+</style>
+</head>
+
+
+
+<div class="message-box" id="alertMessage">
+  {% if messages %}
+  <ul class="messages" id="messageBox">
+    {% for message in messages %}
+    <div class="container-fluid p-0">
+      <div class="alert {{ message.tags }} fade alert-dismissible show" role="alert">
+        <h6 class="{{message.tags}}"> {{ message }} </h6>
+      </div>
+    </div>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+
+<script>
+setTimeout(function() {
+    var alertMessage = document.getElementById('alertMessage');
+    if (alertMessage) {
+      alertMessage.style.display = 'none';
+    }
+  }, 5000);
+</script>
+
+<body>
+
+<div class="uk-grid-collapse" data-uk-grid>
+  <div class="uk-width-1-2@m uk-padding-large uk-flex uk-flex-middle uk-flex-center" data-uk-height-viewport>
+    <div class="uk-width-3-4@s">
+      <div class="uk-text-center uk-margin-bottom">
+        <a class="uk-logo uk-text-primary uk-text-bold" href="index">Kocina</a>
+      </div>
+      <div class="uk-text-center uk-margin-medium-bottom">
+        <h1 class="uk-h2 uk-letter-spacing-small">Sign In to Kocina</h1>
+      </div>
+      <div data-uk-grid class="uk-child-width-auto uk-grid-small uk-flex uk-flex-center uk-margin">
+        <div>
+          <a href="#" data-uk-icon="icon: facebook" class="uk-icon-button uk-icon-button-large facebook"></a>
+        </div>
+        <div>
+          <a href="#" data-uk-icon="icon: google-plus" class="uk-icon-button uk-icon-button-large google-plus"></a>
+        </div>
+        <div>
+          <a href="#" data-uk-icon="icon: linkedin" class="uk-icon-button uk-icon-button-large linkedin"></a>
+        </div>
+      </div>    
+      <div class="uk-text-center uk-margin">
+        <p class="uk-margin-remove">Or use your email account:</p>
+      </div>
+      <form class="uk-text-center" method="post" action="/verifyUser">
+        {%csrf_token%}
+        <div class="uk-width-1-1 uk-margin">
+          <label class="uk-form-label" for="email">Email</label>
+          <input id="email" name="email" class="uk-input uk-form-large uk-border-pill uk-text-center" type="email" placeholder="tom@company.com">
+        </div>
+        <div class="uk-width-1-1 uk-margin">
+          <label class="uk-form-label" for="password">Password</label>
+          <input id="password" name="password" class="uk-input uk-form-large uk-border-pill uk-text-center" type="password" placeholder="Min 8 characters">
+        </div>
+        <div class="uk-width-1-1 uk-margin uk-text-center">
+          <a class="uk-text-small uk-link-muted" href="#">Forgot your password?</a>
+        </div>
+        <div class="uk-width-1-1 uk-text-center">
+          <input type="submit" class="uk-button uk-button-primary uk-button-large" value="Sign In">
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="uk-width-1-2@m uk-padding-large uk-flex uk-flex-middle uk-flex-center uk-light" data-uk-height-viewport>
+    <div class="uk-background-cover uk-background-norepeat uk-background-blend-overlay uk-background-overlay 
+      uk-border-rounded-large uk-width-1-1 uk-height-xlarge uk-flex uk-flex-middle uk-flex-center" 
+      style="background-image: url(https://source.unsplash.com/7MAjXGUmaPw/600x700);">
+      <div class="uk-padding-large">
+        <div class="uk-text-center">
+          <h2 class="uk-letter-spacing-small">Hello There, Join Us</h2>
+        </div>
+        <div class="uk-margin-top uk-margin-medium-bottom uk-text-center">
+          <p>Enter your personal details and join the cooking community</p>
+        </div>
+        <div class="uk-width-1-1 uk-text-center">
+          <a href="/sign-up" class="uk-button uk-button-primary uk-button-large">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+
+
+<!-- Mirrored from html-theme-kocina.vercel.app/sign-in.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 12 Jun 2024 11:49:21 GMT -->
+</html>
+
